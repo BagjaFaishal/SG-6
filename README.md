@@ -32,8 +32,10 @@ Buka http://localhost:8501 di browser.
 2. Buka https://share.streamlit.io → **Create app**
 3. Pilih repo, branch `main`, dan main file `app.py` → **Deploy**
 
-> Catatan: `requirements.txt` memakai `opencv-python-headless` karena versi
-> OpenCV biasa sering gagal di server cloud (error `libGL`).
+> Catatan: `ultralytics` otomatis memasang `opencv-python`, yang butuh library
+> sistem `libGL`. Server Streamlit Cloud tidak punya library itu, sehingga muncul
+> `ImportError` saat `import cv2`. Solusinya file **`packages.txt`** (paket apt
+> yang dipasang Streamlit Cloud) berisi `libgl1` dan `libglib2.0-0`.
 
 ## Checklist sebelum demo
 
